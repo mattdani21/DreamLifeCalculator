@@ -1,52 +1,27 @@
-# Lifestyle Cost Calculator
+# Lifestyle cost calculator
 
-This is a Streamlit application that helps you determine the income needed for your dream life in different countries. The app calculates the required monthly and annual income based on various expenses and financial goals.
+Start with a monthly budget and work backwards to the gross income it would take to fund it. This Streamlit app has separate views for South Africa, South Korea, the Netherlands and the United States.
 
-## Features
+## How the estimate works
 
-- Calculate required income for different countries: USA, Netherlands, South Africa, and South Korea.
-- Input sections for housing costs, vehicle expenses, daily expenses, financial goals, and other expenses.
-- Real-time updates of required income and expense breakdown.
-- Visual representation of monthly expenses using pie charts.
+The [interface](main.py) breaks down spending on housing, transport and other expenses. The [calculation](utils.py) uses one effective tax rate that you choose:
 
-## Installation
+```text
+monthly gross income = monthly expenses / (1 - tax rate as a fraction)
+annual gross income  = monthly gross income × 12
+```
 
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/yourusername/repl-nix-dreamlifecalculator.git
-    cd repl-nix-dreamlifecalculator
-    ```
+For example, at a 25% effective rate, a monthly budget of 30,000 requires 40,000 before tax. Move the rate slider to see how sensitive that estimate is to the assumption.
 
-2. Install Poetry if you haven't already:
-    ```sh
-    curl -sSL https://install.python-poetry.org | python3 -
-    ```
+The country views use local currencies. They do not calculate statutory income tax or adjust for exchange rates. Treat the result as a budgeting scenario, not financial advice.
 
-3. Install dependencies using Poetry:
-    ```sh
-    poetry install
-    ```
+## Run locally
 
-4. Activate the virtual environment:
-    ```sh
-    poetry shell
-    ```
+With Python 3.11 and Poetry installed, run these commands from the repository root:
 
-## Usage
+```sh
+poetry install --no-root
+poetry run streamlit run main.py --server.address 127.0.0.1
+```
 
-1. Run the Streamlit app:
-    ```sh
-    streamlit run main.py
-    ```
-
-2. Open your web browser and go to the URL provided in the terminal output (usually `http://localhost:5000`).
-
-## Configuration
-
-The app is configured to run in headless mode on `0.0.0.0` and port `5000`. You can change these settings in the [config.toml](http://_vscodecontentref_/0) file.
-
-```toml
-[server]
-headless = true
-address = "0.0.0.0"
-port = 5000
+Open the local URL Streamlit prints. The app only needs the Python files and dependencies; the separate notebook is not part of the calculator.
